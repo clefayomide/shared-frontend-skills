@@ -1,5 +1,11 @@
 # @victorolorunfemi/shared-frontend-skills
 
+## 1.2.0
+
+### Minor Changes
+
+- e0c6962: Added frontend-code-organisation skill and updated frontend-testing skill
+
 ## 1.1.0
 
 ### Minor Changes
