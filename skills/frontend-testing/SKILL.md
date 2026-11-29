@@ -19,13 +19,11 @@ Follow these principles:
 - Include accessibility considerations in component and integration testing.
 - Avoid unnecessary mocking that makes tests behave differently from the real application.
 - Write tests that explain expected behavior and protect important business requirements.
-- Avoid mocking components inorder to ensure actual component behavior is tested.
+- Avoid mocking components in order to ensure actual component behavior is tested.
 
 ## 2. Testing Stack
 
 Use the established project testing stack. Prefer existing dependencies over introducing new tools without a clear reason.
-
-Recommended tools:
 
 | Tool | Responsibility |
 |---|---|
@@ -149,6 +147,7 @@ src/
 ### 5.3 E2E Test Placement
 
 E2E tests must live in a dedicated E2E project outside the main application.
+
 E2E test files must use the `.spec` extension.
 
 Example:
@@ -318,12 +317,78 @@ Keep tests focused, readable, and easy to maintain.
 
 ### 9.1 Structure
 
+- Each test file must contain exactly one `describe` block in total.
+- The single `describe` block must focus on one clearly defined behavior or responsibility.
+- Nested `describe` blocks are strictly prohibited.
+- Multiple top-level `describe` blocks are strictly prohibited, even when they share the same description.
+- Do not group unrelated behaviors under the same `describe` block.
+- Create separate test files for distinct behaviors when necessary.
+- Use individual `it` or `test` blocks to cover different scenarios of the behavior being tested.
+- Keep individual test cases focused on one behavior or closely related scenarios.
 - Use descriptive test names that explain the expected behavior.
-- Group related test cases with `describe` where useful.
 - Use `beforeEach` and `afterEach` for shared setup and cleanup.
-- Avoid deeply nested `describe` blocks.
 - Keep setup logic simple and explicit.
 - Extract repeated setup into helpers when it improves readability.
+
+**Compliant example:**
+
+```tsx
+describe('Login form validation', () => {
+  it('should require an email address', () => {
+    // ...
+  });
+
+  it('should validate email format', () => {
+    // ...
+  });
+
+  it('should require a password', () => {
+    // ...
+  });
+});
+```
+
+**Non-compliant: Multiple top-level describe blocks**
+
+```tsx
+describe('Login form', () => {
+  // ...
+});
+
+describe('Login form', () => {
+  // ...
+});
+```
+
+**Non-compliant: Nested describe blocks**
+
+```tsx
+describe('Login form', () => {
+  describe('Validation', () => {
+    // ...
+  });
+});
+```
+
+**Non-compliant: Unrelated behaviors in one describe block**
+
+```tsx
+describe('Login form', () => {
+  it('should render the form', () => {
+    // ...
+  });
+
+  it('should validate email input', () => {
+    // ...
+  });
+
+  it('should submit credentials', () => {
+    // ...
+  });
+});
+```
+
+Instead, separate rendering, validation, and submission into individual test files, each containing exactly one `describe` block focused on its respective behavior.
 
 ### 9.2 Test Size
 
@@ -446,11 +511,15 @@ When generating or modifying tests, AI agents must follow these rules:
 8. Use descriptive, behavior-focused `.test` filenames for unit and integration tests.
 9. Include `.integration` in integration test filenames to distinguish them from unit tests.
 10. Use `.spec` filenames for E2E tests.
-11. Follow existing project conventions when extending established test structures.
-12. Prefer accessible queries and realistic user interactions.
-13. Use MSW for API-level mocking where appropriate.
-14. Avoid unnecessary mocks and implementation-detail assertions.
-15. Cover success, loading, empty, and error states where relevant.
-16. Keep tests isolated, deterministic, and maintainable.
+11. Ensure every test file contains exactly one `describe` block in total.
+12. Do not use nested `describe` blocks or multiple top-level `describe` blocks.
+13. Ensure the single `describe` block focuses on one clearly defined behavior or responsibility.
+14. Create separate test files for distinct behaviors rather than grouping unrelated behaviors in one file.
+15. Follow existing project conventions when extending established test structures.
+16. Prefer accessible queries and realistic user interactions.
+17. Use MSW for API-level mocking where appropriate.
+18. Avoid unnecessary mocks and implementation-detail assertions.
+19. Cover success, loading, empty, and error states where relevant.
+20. Keep tests isolated, deterministic, and maintainable.
 
 The goal is to produce a reliable test suite that gives confidence in application behavior while remaining easy to understand, maintain, and extend.
